@@ -16,6 +16,9 @@ THEME_DIR="$HOME/.themes/$THEME_NAME"
 ICON_DIR="$HOME/.local/share/icons/$ICON_THEME_NAME"
 CURSOR_DIR="$HOME/.local/share/icons/$CURSOR_THEME_NAME"
 GTK4_CSS="$HOME/.config/gtk-4.0/gtk.css"
+SYSTEM_THEME_DIR="/usr/local/share/themes/$THEME_NAME"
+SYSTEM_ICON_DIR="/usr/local/share/icons/$ICON_THEME_NAME"
+SYSTEM_CURSOR_DIR="/usr/local/share/icons/$CURSOR_THEME_NAME"
 BASH_BEGIN="# >>> RADIATA THEME >>>"
 BASH_END="# <<< RADIATA THEME <<<"
 GTK_BEGIN="/* >>> RADIATA THEME >>> */"
@@ -41,7 +44,7 @@ for argument in "$@"; do
     esac
 done
 
-[[ $EUID -ne 0 ]] || die "Run this as your desktop user, not as root. The script asks for sudo only for packages and GDM files."
+[[ $EUID -ne 0 ]] || die "Run this as your desktop user, not as root. The script asks for sudo only for packages, GDM files, and system theme copies."
 command -v gsettings >/dev/null || die "gsettings is required. This theme targets Ubuntu GNOME."
 [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* || "${XDG_CURRENT_DESKTOP:-}" == *gnome* ]] || warn "GNOME was not detected; files will install, but GNOME settings may not apply."
 
@@ -712,6 +715,30 @@ EOF
     append_marked_block "$HOME/.bashrc" "$BASH_BEGIN" "$BASH_END" "$bash_block"
 }
 
+install_system_copy() {
+    local source_dir="$1" target_dir="$2"
+    [[ -f "$source_dir/.radiata-owned" ]] || die "Refusing to publish an unowned directory: $source_dir"
+    if sudo test -e "$target_dir" && ! sudo test -f "$target_dir/.radiata-owned"; then
+        die "Refusing to replace existing unowned path: $target_dir"
+    fi
+    sudo rm -rf -- "$target_dir"
+    sudo install -d -m 0755 "$(dirname "$target_dir")"
+    sudo cp -a --no-preserve=ownership -- "$source_dir" "$target_dir"
+    sudo chmod -R u+rwX,go+rX,go-w -- "$target_dir"
+}
+
+install_system_themes() {
+    # Administrator apps such as GParted run as root through pkexec. Root
+    # cannot see ~/.themes or ~/.local/share/icons, so GTK falls back to the
+    # light Adwaita theme. Root-owned copies under /usr/local/share let those
+    # windows resolve the same theme, icon, and cursor names.
+    log "Publishing system-wide theme copies for administrator apps such as GParted"
+    install_system_copy "$THEME_DIR" "$SYSTEM_THEME_DIR"
+    install_system_copy "$ICON_DIR" "$SYSTEM_ICON_DIR"
+    install_system_copy "$CURSOR_DIR" "$SYSTEM_CURSOR_DIR"
+    : > "$STATE/system-themes.installed"
+}
+
 install_gdm_theme() {
     [[ "$(basename "$(cat /etc/X11/default-display-manager 2>/dev/null || true)")" == "gdm3" ]] || {
         warn "GDM is not the active display manager; skipping the login-screen theme."
@@ -876,6 +903,7 @@ main() {
     install_icon_theme
     install_cursor_theme
     install_terminal_theme
+    install_system_themes
     install_gdm_theme
     apply_desktop_settings
 

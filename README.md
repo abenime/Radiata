@@ -78,6 +78,7 @@ The installer requests administrator access only to:
 1. Install named packages from configured Ubuntu repositories.
 2. Copy the generated GDM resource and wallpaper under `/usr/local/share`.
 3. Register the GDM resource through Ubuntu's `gdm-theme.gresource` alternatives group.
+4. Copy the GTK, icon, and cursor themes under `/usr/local/share/themes` and `/usr/local/share/icons` so administrator apps that run as root, such as GParted, use Radiata instead of the light default theme.
 
 Run `install.sh` as your desktop account, **not** with `sudo ./install.sh`.
 
@@ -87,7 +88,7 @@ Run `install.sh` as your desktop account, **not** with `sudo ./install.sh`.
 ./uninstall.sh
 ```
 
-The uninstaller restores recorded GNOME and Ptyxis values, original user configuration files, local Snap launcher overrides, and the prior GDM alternative. Packages installed through APT remain installed because other applications may use them.
+The uninstaller restores recorded GNOME and Ptyxis values, original user configuration files, local Snap launcher overrides, the prior GDM alternative, and removes the system-wide theme copies. Packages installed through APT remain installed because other applications may use them.
 
 Recovery state is stored at:
 
@@ -110,6 +111,7 @@ Do not delete that directory while Radiata is installed.
 | btop theme | `radiata` |
 | fastfetch configuration | `~/.config/fastfetch/radiata.jsonc` |
 | GDM resource | `/usr/local/share/gnome-shell/radiata-gdm-theme.gresource` |
+| Root app themes (GParted, etc.) | `/usr/local/share/themes/Radiata-Glass`, `/usr/local/share/icons/Radiata-*` |
 
 ## Application icons
 

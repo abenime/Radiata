@@ -12,6 +12,8 @@ All notable changes to Radiata are documented here. The format follows [Keep a C
 - Fixed unreadable labels on GNOME logout, restart, and shutdown confirmation buttons.
 - Styled file-action toast notifications and added Radiata icons for more default Ubuntu applications.
 - Themed the GNOME authentication (sudo/polkit) password prompt with the dark surface, red avatar, password field, and buttons, using a single outer outline.
+- Fixed GParted and other administrator apps launched through `pkexec` opening in the light default theme: the installer now publishes root-readable copies of the GTK, icon, and cursor themes under `/usr/local/share`, and the uninstaller removes them.
+- Styled classic GTK 3 menu bars, toolbars, tree views and column headers, status bars, spin buttons, frames, and info bars so GParted-style windows match the dark Radiata surfaces.
 
 ## [1.0.0] - 2026-11-13
 

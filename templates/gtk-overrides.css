@@ -346,6 +346,157 @@ separator {
   background-color: rgba(125, 20, 40, 0.48);
 }
 
+/* Classic GTK 3 applications such as GParted, Synaptic, and other
+   administrator tools: menu bars, toolbars, tree views, and status bars. */
+menubar,
+.menubar {
+  color: @TEXT@;
+  background-image: none;
+  background-color: rgba(18, 8, 12, 0.96);
+  border-bottom: 1px solid rgba(125, 20, 40, 0.48);
+  box-shadow: none;
+}
+
+menubar > menuitem,
+.menubar > menuitem {
+  color: @TEXT@;
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+menubar > menuitem:hover,
+.menubar > menuitem:hover {
+  color: #ffffff;
+  background-color: rgba(125, 20, 40, 0.42);
+  box-shadow: none;
+}
+
+menu menuitem,
+.menu menuitem {
+  color: @TEXT@;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover {
+  color: #ffffff;
+  background-color: @ACCENT_DIM@;
+}
+
+menu menuitem:disabled,
+menu menuitem:disabled label,
+.menu menuitem:disabled,
+.menu menuitem:disabled label {
+  color: rgba(189, 137, 147, 0.5);
+}
+
+toolbar,
+.toolbar,
+.primary-toolbar {
+  color: @TEXT@;
+  background-image: none;
+  background-color: rgba(13, 8, 11, 0.96);
+  border-bottom: 1px solid rgba(125, 20, 40, 0.40);
+  box-shadow: none;
+}
+
+toolbar button,
+.toolbar button {
+  color: @TEXT@;
+  background-image: none;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+toolbar button:hover,
+.toolbar button:hover {
+  color: #ffffff;
+  background-color: rgba(125, 20, 40, 0.32);
+  border-color: transparent;
+}
+
+toolbar separator,
+.toolbar separator {
+  background-color: rgba(125, 20, 40, 0.40);
+}
+
+statusbar {
+  color: @MUTED@;
+  background-color: rgba(12, 7, 10, 0.96);
+  border-top: 1px solid rgba(125, 20, 40, 0.40);
+}
+
+treeview.view {
+  color: @TEXT@;
+  background-color: rgba(13, 8, 11, 0.96);
+}
+
+treeview.view:hover {
+  background-color: rgba(125, 20, 40, 0.18);
+}
+
+treeview.view:selected,
+treeview.view:selected:focus {
+  color: #ffffff;
+  background-color: @ACCENT_DIM@;
+}
+
+treeview.view header button {
+  color: @MUTED@;
+  background-image: none;
+  background-color: rgba(18, 8, 12, 0.96);
+  border: none;
+  border-right: 1px solid rgba(125, 20, 40, 0.38);
+  border-bottom: 1px solid rgba(125, 20, 40, 0.58);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+treeview.view header button:hover {
+  color: @TEXT@;
+  background-color: rgba(43, 16, 24, 0.92);
+}
+
+frame > border,
+.frame,
+scrolledwindow.frame {
+  border-color: rgba(125, 20, 40, 0.58);
+}
+
+paned > separator {
+  background-color: rgba(125, 20, 40, 0.48);
+}
+
+spinbutton:not(.vertical) {
+  color: @TEXT@;
+  background-color: rgba(13, 8, 11, 0.96);
+  border: 1px solid rgba(125, 20, 40, 0.78);
+  border-radius: 7px;
+}
+
+spinbutton:not(.vertical) button {
+  color: @TEXT@;
+  background-color: transparent;
+  border: none;
+  border-left: 1px solid rgba(125, 20, 40, 0.48);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+spinbutton:not(.vertical) entry,
+spinbutton:not(.vertical) text {
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+infobar,
+infobar > revealer > box {
+  color: @TEXT@;
+  background-color: rgba(26, 13, 18, 0.96);
+  border-color: @ACCENT_DIM@;
+}
+
 .link,
 link,
 a {

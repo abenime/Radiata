@@ -58,6 +58,9 @@ preflight() {
     THEME_DIR="$HOME/.themes/$THEME_NAME"
     ICON_DIR="$HOME/.local/share/icons/$ICON_THEME_NAME"
     CURSOR_DIR="$HOME/.local/share/icons/$CURSOR_THEME_NAME"
+    SYSTEM_THEME_DIR="/usr/local/share/themes/$THEME_NAME"
+    SYSTEM_ICON_DIR="/usr/local/share/icons/$ICON_THEME_NAME"
+    SYSTEM_CURSOR_DIR="/usr/local/share/icons/$CURSOR_THEME_NAME"
 }
 
 restore_settings() {
@@ -125,6 +128,19 @@ restore_gdm_theme() {
     sudo rm -f -- "$system_resource" /usr/local/share/backgrounds/radiata-login.png
 }
 
+remove_system_themes() {
+    [[ -f "$STATE/system-themes.installed" ]] || return 0
+    log "Removing system-wide theme copies used by administrator apps"
+    local directory
+    for directory in "$SYSTEM_THEME_DIR" "$SYSTEM_ICON_DIR" "$SYSTEM_CURSOR_DIR"; do
+        if sudo test -f "$directory/.radiata-owned"; then
+            sudo rm -rf -- "$directory"
+        elif sudo test -e "$directory"; then
+            warn "Leaving unowned directory untouched: $directory"
+        fi
+    done
+}
+
 remove_owned_directory() {
     local directory="$1"
     if [[ -f "$directory/.radiata-owned" ]]; then
@@ -137,6 +153,7 @@ remove_owned_directory() {
 main() {
     preflight
     restore_gdm_theme
+    remove_system_themes
     restore_settings
     restore_files
 
